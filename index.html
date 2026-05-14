@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Small Business プラグイン｜日本語ガイド</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1612;
+    --paper: #f5f1e8;
+    --paper-2: #ebe5d6;
+    --accent: #c8442a;
+    --accent-2: #d4a017;
+    --money: #2d5016;
+    --line: #2a221c;
+    --muted: #6b5f54;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-weight: 400;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(42,34,28,0.08) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    border-bottom: 2px solid var(--line);
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "経";
+    position: absolute;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 480px;
+    font-weight: 800;
+    color: var(--accent);
+    opacity: 0.06;
+    top: -120px;
+    right: -60px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    padding: 8px 14px;
+    border: 1px solid var(--accent);
+    background: var(--paper);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  h1 .red { color: var(--accent); }
+  h1 .small {
+    display: block;
+    font-size: 0.4em;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-top: 16px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+  }
+  .lead {
+    font-size: 18px;
+    max-width: 680px;
+    color: var(--ink);
+    margin-bottom: 40px;
+    border-left: 4px solid var(--accent);
+    padding-left: 20px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .meta-item .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .meta-item .value {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  /* ===== SECTION ===== */
+  section { padding: 80px 40px; border-bottom: 1px solid var(--line); }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 48px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--line);
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .section-desc {
+    margin-left: auto;
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 360px;
+    text-align: right;
+  }
+
+  /* ===== OVERVIEW BOX ===== */
+  .overview-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px;
+    margin-bottom: 40px;
+    position: relative;
+    border-left: 6px solid var(--accent);
+  }
+  .overview-box h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  .overview-box p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 16px;
+  }
+  .overview-box .integrations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 6px 12px;
+    border: 1px solid var(--paper);
+    color: var(--paper);
+    letter-spacing: 0.1em;
+  }
+
+  /* ===== CATEGORY ===== */
+  .category {
+    margin-bottom: 64px;
+  }
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .cat-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--accent);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 28px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .cat-header.cash .cat-icon { background: var(--money); }
+  .cat-header.sales .cat-icon { background: var(--accent-2); color: var(--ink); }
+  .cat-header.customer .cat-icon { background: var(--ink); }
+  .cat-header.ops .cat-icon { background: var(--accent); }
+  .cat-header.start .cat-icon { background: var(--muted); }
+
+  .cat-title-block .cat-jp {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .cat-title-block .cat-en {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ===== CARDS ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .card {
+    background: var(--paper);
+    padding: 28px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .card:hover { background: var(--paper-2); }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+  .cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--paper-2);
+    padding: 4px 8px;
+    border: 1px solid var(--accent);
+  }
+  .card-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+  .card-trigger {
+    border-top: 1px dashed var(--muted);
+    padding-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card-trigger strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .card-trigger .examples {
+    font-family: 'Shippori Mincho', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  /* ===== WORKFLOW ===== */
+  .workflow {
+    background: var(--paper-2);
+    padding: 48px;
+    border: 2px solid var(--line);
+    margin-top: 32px;
+  }
+  .workflow-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  .workflow-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .step {
+    background: var(--paper);
+    padding: 20px;
+    border-left: 3px solid var(--accent);
+    position: relative;
+  }
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+  }
+  .step-title {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .step-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 60px 40px;
+    text-align: center;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  footer .quote {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 24px;
+    font-style: italic;
+    max-width: 600px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  footer .quote::before { content: "「"; color: var(--accent); }
+  footer .quote::after { content: "」"; color: var(--accent); }
+  footer .sig {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    opacity: 0.6;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 700px) {
+    section, .hero { padding: 48px 20px; }
+    .overview-box { padding: 28px; }
+    .workflow { padding: 28px; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .section-desc { margin-left: 0; text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Small Business Plugin / 経営支援パック</div>
+    <h1>
+      経営の<span class="red">自動操縦</span>。
+      <span class="small">QuickBooks・HubSpot・PayPal・Canva を束ねる、中小企業オーナーのためのAIワークフロー集</span>
+    </h1>
+    <p class="lead">
+      キャッシュフロー、月次決算、営業フォロー、コンテンツ制作、契約レビューまで。30以上のスラッシュコマンドが、社長業の「見えない仕事」を肩代わりします。<strong>お金と顧客に触れる操作は、必ずあなたの承認後に実行されます。</strong>
+    </p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="label">Provider</div>
+        <div class="value">Anthropic</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Version</div>
+        <div class="value">0.2.1</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Skills</div>
+        <div class="value">31コマンド</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Use Case</div>
+        <div class="value">SMB経営者</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== OVERVIEW ===== -->
+<section>
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">00 / OVERVIEW</span>
+      <h2 class="section-title">これは何か</h2>
+      <p class="section-desc">中小企業オーナーが「社長業に集中する」ためのClaude組み込みワークフロー</p>
+    </div>
+
+    <div class="overview-box">
+      <h2>「経理を見て、CRMを更新して、SNS投稿して、契約をチェックする」を、Claudeに任せる。</h2>
+      <p>QuickBooks(会計)、PayPal/Stripe(決済)、HubSpot(CRM)、Canva(デザイン)、Gmail/Slack/Calendar、DocuSign(契約)などの既存ツールを横断し、定型業務を一気通貫で処理。あなたは<strong style="color:#d4a017;">「Yes/No」を押すだけ</strong>。</p>
+      <p>使い方はかんたん：チャットで <code style="background:rgba(255,255,255,0.1);padding:2px 8px;font-family:JetBrains Mono,monospace;">/コマンド名</code> を入力するか、関連トピックを話せばClaudeが自動で該当スキルを呼び出します。</p>
+      <div class="integrations">
+        <span class="tag">QuickBooks</span>
+        <span class="tag">PayPal</span>
+        <span class="tag">Stripe</span>
+        <span class="tag">Square</span>
+        <span class="tag">HubSpot</span>
+        <span class="tag">Gmail</span>
+        <span class="tag">Slack</span>
+        <span class="tag">Calendar</span>
+        <span class="tag">Canva</span>
+        <span class="tag">DocuSign</span>
+        <span class="tag">Google Workspace</span>
+        <span class="tag">Microsoft 365</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CASH & FINANCE ===== -->
+<section>
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">01 / FINANCE</span>
+      <h2 class="section-title">資金繰り・財務</h2>
+      <p class="section-desc">「給料日は越せるか？」に、数字で答える</p>
+    </div>
+
+    <div class="category">
+      <div class="cat-header cash">
+        <div class="cat-icon">金</div>
+        <div class="cat-title-block">
+          <div class="cat-jp">キャッシュ・決算・税務</div>
+          <div class="cat-en">CASH FLOW / MONTH-END / TAX</div>
+        </div>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/cash-flow-snapshot</span>
+          </div>
+          <h3 class="card-title">キャッシュフロー予測（30/60/90日）</h3>
+          <p class="card-desc">売掛・買掛・固定費を読み取り、3ヶ月先までのキャッシュ予測を生成。信頼区間とリスクフラグ付き。XLSXでダウンロード可。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「給料払えるか不安」「資金ショートしそう」「ランウェイは？」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/plan-payroll</span>
+          </div>
+          <h3 class="card-title">給与支払い計画</h3>
+          <p class="card-desc">キャッシュ予測 × 売掛回収優先順位 × PayPal督促ステージングを統合。給料日を自信を持って迎えられる。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「今月の給与どうしよう」「人件費の準備」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/invoice-chase</span>
+          </div>
+          <h3 class="card-title">未回収請求書の督促ドラフト</h3>
+          <p class="card-desc">顧客ごとの支払い履歴・温度感に合わせて督促メールを作成。優良顧客には丁寧に、常習者には毅然と。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「誰が支払い遅れてる？」「未払い催促」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/month-end-prep</span>
+          </div>
+          <h3 class="card-title">月次決算の準備</h3>
+          <p class="card-desc">QuickBooks × 決済プロバイダーを突合、未分類取引・重複・領収書欠落をフラグ。P&Lのナラティブも自動生成。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「月締めて」「リコンサイル」「P&Lの説明」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/close-month</span>
+          </div>
+          <h3 class="card-title">月次決算クローズ</h3>
+          <p class="card-desc">突合・ギャップ検出・P&Lナラティブ・クローズパケットのエクスポートまで一気通貫。月・保存先を引数で指定可。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">毎月末ルーチンとして実行</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/month-heads-up</span>
+          </div>
+          <h3 class="card-title">月末アラート（25日トリガー）</h3>
+          <p class="card-desc">毎月25日に翌30日のキャッシュ見通しと注意ポイントを通知。月末を迎える前に動ける。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">月末前の早期警戒</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/tax-prep</span>
+          </div>
+          <h3 class="card-title">税務シーズン準備</h3>
+          <p class="card-desc">四半期予定納税の計算、年末1099作成（米国）など、会計士へのハンドオフ資料を整える。モードと年度を引数指定可。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「税金いくら？」「会計士に渡す資料」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/tax-season-organizer</span>
+          </div>
+          <h3 class="card-title">税務オーガナイザー</h3>
+          <p class="card-desc">四半期予定納税モード、または年末1099-NEC候補リスト作成モード。W-9欠落フラグ付き。CPAがそのまま使える形式で出力。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「年末調整」「外注先1099」「W-9」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/margin-analyzer</span>
+          </div>
+          <h3 class="card-title">利益率・価格戦略分析</h3>
+          <p class="card-desc">商品/サービス別の単位経済性を分析。「5%値上げで販売量が約3%減った過去パターン」など、価格シナリオデータを提示。<strong>推奨はせず、判断材料のみ。</strong></p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「値上げすべき？」「儲かってる？」「コスト上がってきた」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/price-check</span>
+          </div>
+          <h3 class="card-title">価格チェック</h3>
+          <p class="card-desc">商品別の利益率テーブル + 3つの価格シナリオデータを提示。値上げ判断前に全体像を把握できる。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">特定商品の価格見直し時</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SALES & MARKETING ===== -->
+<section>
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">02 / SALES & MARKETING</span>
+      <h2 class="section-title">営業・マーケ・コンテンツ</h2>
+      <p class="section-desc">売れる仕組みを、コマンド一発で</p>
+    </div>
+
+    <div class="category">
+      <div class="cat-header sales">
+        <div class="cat-icon">売</div>
+        <div class="cat-title-block">
+          <div class="cat-jp">リード・キャンペーン・コンテンツ</div>
+          <div class="cat-en">LEADS / CAMPAIGN / CONTENT</div>
+        </div>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/lead-triage</span>
+          </div>
+          <h3 class="card-title">リードのトリアージ</h3>
+          <p class="card-desc">HubSpotのインバウンドリードをエンゲージメント・企業適合性・緊急度でスコアリング。「今日この5人に電話」リストとトーク・スクリプトを生成。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「優先度の高い見込み客は？」「誰から電話する？」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/call-list</span>
+          </div>
+          <h3 class="card-title">今日のコールリスト Top 5</h3>
+          <p class="card-desc">優先度トップ5のリードを抽出、メール履歴からトークポイントを抽出、カレンダーに時間をブロック、フォローアップ文面まで下書き。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">朝イチの営業準備</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/content-strategy</span>
+          </div>
+          <h3 class="card-title">30日コンテンツ戦略</h3>
+          <p class="card-desc">PayPal × QuickBooksから売れ筋・不振商品を分析、季節性を重ね、「何を推すか・何のオファーを出すか・何を引っ込めるか」を30日プラン化。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「何を投稿しよう？」「今月の販促」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/canva-creator</span>
+          </div>
+          <h3 class="card-title">キャンペーン実行（Canva連携）</h3>
+          <p class="card-desc">承認済みブリーフから、投稿カレンダー・Canvaデザイン・キャプション・メール文面を一気に生成、HubSpotにステージング。<strong>各ステップで承認必須。</strong></p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「投稿作って」「キャンペーン素材一式」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/run-campaign</span>
+          </div>
+          <h3 class="card-title">マーケキャンペーン一気通貫</h3>
+          <p class="card-desc">売上分析 → コンテンツブリーフ → Canva素材 → HubSpot配信まで。期間とチャネルを引数指定可。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">月次/四半期キャンペーン実施時</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/sales-brief</span>
+          </div>
+          <h3 class="card-title">セールスブリーフ</h3>
+          <p class="card-desc">売れ筋・不振商品・季節性パターンを浮き彫りにし、2週間のコンテンツブリーフを生成。期間は30/60/90日から選択。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">隔週のマーケ計画</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CUSTOMER ===== -->
+<section>
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">03 / CUSTOMER</span>
+      <h2 class="section-title">顧客対応・CRM</h2>
+      <p class="section-desc">「データ入力やめたい」を叶える</p>
+    </div>
+
+    <div class="category">
+      <div class="cat-header customer">
+        <div class="cat-icon">客</div>
+        <div class="cat-title-block">
+          <div class="cat-jp">CRM・顧客フィードバック</div>
+          <div class="cat-en">CRM / FEEDBACK / SUPPORT</div>
+        </div>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/crm-cleanup</span>
+          </div>
+          <h3 class="card-title">HubSpot整理</h3>
+          <p class="card-desc">古い案件・重複コンタクト・欠落フィールドをスキャン。承認したものだけ修正。スコープを引数指定可。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「CRM汚い」「データ整理したい」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/crm-maintenance</span>
+          </div>
+          <h3 class="card-title">CRM自動メンテ</h3>
+          <p class="card-desc">メール・カレンダーから自動でコンタクト/案件を作成・更新、通話メモを記録、停滞レコードをフラグ。「データ入力やめる」スキル。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「CRM更新して」「通話ログ追加」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/customer-pulse</span>
+          </div>
+          <h3 class="card-title">顧客の声 集約レポート</h3>
+          <p class="card-desc">PayPal紛争・HubSpotフィードバック・メール感情・Google/Yelpレビューをテーマ別に集約。「今週やる3つ」リスト付き。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「お客さんどう思ってる？」「レビュー分析」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/customer-pulse-check</span>
+          </div>
+          <h3 class="card-title">改善ポイント Top 3</h3>
+          <p class="card-desc">紛争・チケット・レビューから「修正可能な問題Top 3」と返信テンプレートを生成。期間を引数指定可。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">改善アクション抽出時</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/handle-complaint</span>
+          </div>
+          <h3 class="card-title">クレーム対応 一気通貫</h3>
+          <p class="card-desc">クレームメール/チケットから、コンテキスト収集 → 返信ドラフト → 業務改善提案まで。メール/チケットIDを引数指定可。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">クレーム入電時の即応</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/ticket-deflector</span>
+          </div>
+          <h3 class="card-title">問い合わせ自動応答</h3>
+          <p class="card-desc">転送されてきた顧客メールに、PayPalの注文/返金状況とHubSpotの履歴を加えて、社長の文体に合わせた返信を作成。<strong>返金は承認後に実行。</strong></p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「この返信書いて」「注文どこ？」「返金して」</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OPERATIONS ===== -->
+<section>
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">04 / OPERATIONS</span>
+      <h2 class="section-title">経営オペレーション</h2>
+      <p class="section-desc">月曜の朝、金曜の夜、社長の手元に1枚のサマリー</p>
+    </div>
+
+    <div class="category">
+      <div class="cat-header ops">
+        <div class="cat-icon">運</div>
+        <div class="cat-title-block">
+          <div class="cat-jp">経営ダッシュボード・契約・採用</div>
+          <div class="cat-en">DASHBOARD / CONTRACT / HIRE</div>
+        </div>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/business-pulse</span>
+          </div>
+          <h3 class="card-title">経営パルス（1枚サマリー）</h3>
+          <p class="card-desc">キャッシュ・売上・パイプライン・今週の予定・要注意項目・最重要トピックを1ページに。接続済みコネクターの範囲で柔軟に動作。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「経営どう？」「今週のサマリー」「見落としは？」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/monday-brief</span>
+          </div>
+          <h3 class="card-title">月曜朝ブリーフ</h3>
+          <p class="card-desc">キャッシュ・売上・パイプライン・今週の予定・最優先To-Do 3つを1ページで。投稿先や保存先を引数指定可。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">毎週月曜の始業ルーチン</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/friday-brief</span>
+          </div>
+          <h3 class="card-title">金曜エンドオブウィーク</h3>
+          <p class="card-desc">前週比の売上、トップセラー、Win&Watch。振り返り期間は7日/14日から選択。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">週末前のまとめ</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/quarterly-review</span>
+          </div>
+          <h3 class="card-title">QBR（四半期レビュー）</h3>
+          <p class="card-desc">売上推移・利益率推移・顧客健全性・機会・リスクを統合したナラティブを、プレゼン形式のPDF/スライドで出力。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">四半期末/投資家向け資料作成時</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/contract-review</span>
+          </div>
+          <h3 class="card-title">契約レビュー（軽量法務）</h3>
+          <p class="card-desc">NDA・MSA・ベンダー契約を読み込み、非標準条項をフラグ、平易な日本語でリスクを説明。マークアップ済みDOCXを別途出力。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「この契約見て」「ヤバい条項ある？」「支払条件確認」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/review-contract</span>
+          </div>
+          <h3 class="card-title">契約レビュー（簡易）</h3>
+          <p class="card-desc">レッドフラグを重要度評価付きで抽出、修正案入りDOCX/PDFを生成。ファイルパスやDocuSignエンベロープIDを引数指定可。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">契約書類受領時</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/job-post-builder</span>
+          </div>
+          <h3 class="card-title">採用パッケージ作成</h3>
+          <p class="card-desc">求人票・構造化面接ガイド・スコアリングルーブリック・オファーレター雛形を一気に生成。DocuSignでオファー送付まで対応。<strong>応募者選考はしない。</strong></p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「人を採りたい」「求人書いて」「オファー作って」</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== START HERE ===== -->
+<section>
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">05 / GETTING STARTED</span>
+      <h2 class="section-title">最初に呼ぶコマンド</h2>
+      <p class="section-desc">「どこから始める？」の答え</p>
+    </div>
+
+    <div class="category">
+      <div class="cat-header start">
+        <div class="cat-icon">始</div>
+        <div class="cat-title-block">
+          <div class="cat-jp">オンボーディング & ルーター</div>
+          <div class="cat-en">ONBOARDING / ROUTER</div>
+        </div>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/smb-onboard</span>
+          </div>
+          <h3 class="card-title">初期セットアップ</h3>
+          <p class="card-desc">Claudeがトレーナー役。最初の2ツール接続を案内、即効性のあるレシピを1つ実行、業界・規模・課題Top 3をヒアリングして<strong>永続コンテキスト</strong>として保存、週次チェックイン設定。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「セットアップして」「初めて使う」「始め方」</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="cmd">/smb-router</span>
+          </div>
+          <h3 class="card-title">プラグインの玄関口</h3>
+          <p class="card-desc">「今やりたいこと」を聞いて、最適なスキルやコマンドにルーティング。利用可能機能の案内、次のアクション提案、保存済みコンテキストに基づくレコメンドも。</p>
+          <div class="card-trigger">
+            <strong>呼び出しタイミング</strong>
+            <span class="examples">「何ができる？」「どこから始める？」</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="workflow">
+        <h3 class="workflow-title">→ おすすめ導入フロー（最初の1週間）</h3>
+        <div class="workflow-steps">
+          <div class="step">
+            <div class="step-num">DAY 1</div>
+            <div class="step-title">/smb-onboard</div>
+            <div class="step-desc">QuickBooks + PayPal接続、業界ヒアリング</div>
+          </div>
+          <div class="step">
+            <div class="step-num">DAY 2</div>
+            <div class="step-title">/business-pulse</div>
+            <div class="step-desc">現状把握、1枚サマリーを見る</div>
+          </div>
+          <div class="step">
+            <div class="step-num">DAY 3</div>
+            <div class="step-title">/cash-flow-snapshot</div>
+            <div class="step-desc">90日のキャッシュ予測、不安を可視化</div>
+          </div>
+          <div class="step">
+            <div class="step-num">DAY 5</div>
+            <div class="step-title">/invoice-chase</div>
+            <div class="step-desc">未回収を回収、即現金化</div>
+          </div>
+          <div class="step">
+            <div class="step-num">DAY 7</div>
+            <div class="step-title">/monday-brief 定例化</div>
+            <div class="step-desc">毎週月曜の習慣として組み込む</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="quote">経営とは、決断の連続である。判断材料の準備は、AIに任せていい。</p>
+  <p class="sig">SMALL BUSINESS PLUGIN  /  ANTHROPIC  /  v0.2.1</p>
+</footer>
+
+</body>
+</html>
